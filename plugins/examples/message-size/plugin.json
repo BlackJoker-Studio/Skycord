@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "dev.example.message-size",
+  "name": { "en": "Message size (example)", "de": "Nachrichtengröße (Beispiel)" },
+  "version": "0.2.0",
+  "author": "Skycord",
+  "license": "MIT",
+  "minSkycord": "0.2.0",
+  "description": {
+    "en": "Makes chat messages smaller or larger. Example plugin for the WebAssembly runtime (settings + styles).",
+    "de": "Macht Chatnachrichten kleiner oder größer. Beispiel-Plugin für die WebAssembly-Laufzeit (Einstellungen + Styles)."
+  },
+  "entry": "plugin.wasm",
+  "permissions": ["settings", "styles"],
+  "settings": [
+    {
+      "key": "size",
+      "label": { "en": "Message size", "de": "Nachrichtengröße" },
+      "type": "choice",
+      "options": ["small", "normal", "large"],
+      "default": "normal"
+    }
+  ]
+}
