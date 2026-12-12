@@ -42,6 +42,8 @@ pub const TOKENS: &[(&str, TokenType, &str)] = &[
     ("color.surfaceAlt", TokenType::Color, "#e6edf3"),
     ("color.sidebar", TokenType::Color, "#eef3f7"),
     ("color.titlebar", TokenType::Color, "#d9e6f0"),
+    ("color.titlebarText", TokenType::Color, "#1f2a33"),
+    ("color.chatBackground", TokenType::Color, "#ffffff"),
     ("color.text", TokenType::Color, "#1f2a33"),
     ("color.textMuted", TokenType::Color, "#5d6b77"),
     ("color.link", TokenType::Color, "#0b6fb3"),
@@ -72,6 +74,19 @@ pub const TOKENS: &[(&str, TokenType, &str)] = &[
     ("spacing.listRow", TokenType::Length, "28px"),
     ("animation.duration", TokenType::Duration, "120ms"),
     ("layout.hideServerBar", TokenType::Flag, "false"),
+    ("layout.compact", TokenType::Flag, "false"),
+    ("layout.showTimestamps", TokenType::Flag, "true"),
+    ("layout.bubbles", TokenType::Flag, "true"),
+];
+
+/// Tokens introduced after SDK 0.1. Themes using them need
+/// `minSkycord >= 0.2.0`, because older Skycord versions reject unknown tokens.
+pub const TOKENS_SINCE_0_2: &[&str] = &[
+    "color.titlebarText",
+    "color.chatBackground",
+    "layout.compact",
+    "layout.showTimestamps",
+    "layout.bubbles",
 ];
 
 pub fn token_type(name: &str) -> Option<TokenType> {
@@ -172,7 +187,15 @@ impl ThemeManifest {
     pub fn validate(&self) -> Result<(), SdkError> {
         let mut issues = Issues::default();
         self.meta.validate(&mut issues);
+        let v02 = semver::Version::new(0, 2, 0);
         for (k, v) in &self.tokens {
+            if TOKENS_SINCE_0_2.contains(&k.as_str()) && self.meta.min_skycord < v02 {
+                issues.push(
+                    format!("tokens.{k}"),
+                    "token.min_version",
+                    "this token needs \"minSkycord\": \"0.2.0\" or later",
+                );
+            }
             match token_type(k) {
                 None => issues.push(format!("tokens.{k}"), "token.unknown", "unknown token"),
                 Some(t) if !check_value(t, v) => issues.push(
@@ -272,6 +295,16 @@ mod tests {
         assert!(ThemeManifest::from_json(&extra).is_err());
         let path = MIN.replace("\"tokens\"", "\"stylesheet\": \"../x.css\", \"tokens\"");
         assert!(ThemeManifest::from_json(&path).is_err());
+    }
+
+    #[test]
+    fn new_tokens_need_min_version() {
+        let t = MIN.replace("\"radius.bubble\": \"8px\"", "\"layout.compact\": \"true\"");
+        assert!(ThemeManifest::from_json(&t).is_err());
+        assert!(ThemeManifest::from_json(
+            &t.replace("\"minSkycord\": \"0.1.0\"", "\"minSkycord\": \"0.2.0\"")
+        )
+        .is_ok());
     }
 
     #[test]

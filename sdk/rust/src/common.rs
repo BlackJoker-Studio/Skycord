@@ -211,8 +211,12 @@ impl CommonMeta {
     }
 
     /// Whether this extension can run on the given Skycord version.
+    ///
+    /// Pre-releases count as their release: an extension requiring `0.2.0`
+    /// runs on `0.2.0-alpha.1`, because features are introduced during the
+    /// pre-release phase of a version.
     pub fn supports(&self, skycord: &semver::Version) -> bool {
-        skycord >= &self.min_skycord
+        semver::Version::new(skycord.major, skycord.minor, skycord.patch) >= self.min_skycord
     }
 }
 
@@ -284,6 +288,17 @@ mod tests {
                 "{bad} should be rejected"
             );
         }
+    }
+
+    #[test]
+    fn prerelease_supports_its_release() {
+        let m: CommonMeta = serde_json::from_str(
+            r#"{"schema":1,"id":"dev.x.y","name":"Y","version":"1.0.0","author":"A","license":"MIT","minSkycord":"0.2.0"}"#,
+        )
+        .unwrap();
+        assert!(m.supports(&"0.2.0-alpha.1".parse().unwrap()));
+        assert!(m.supports(&"0.3.0".parse().unwrap()));
+        assert!(!m.supports(&"0.1.9".parse().unwrap()));
     }
 
     #[test]

@@ -169,6 +169,86 @@ impl PluginManifest {
     }
 }
 
+/// Host functions of plugin API v1 and the permission each one needs.
+pub const HOST_FUNCTIONS: &[(&str, Option<Permission>)] = &[
+    ("log", None),
+    ("setting_get", Some(Permission::Settings)),
+    ("setting_set", Some(Permission::Settings)),
+    ("add_css", Some(Permission::Styles)),
+    ("notify", Some(Permission::Notifications)),
+];
+
+/// Permissions that Skycord's host API v1 can actually grant.
+pub fn host_supports(p: Permission) -> bool {
+    !matches!(
+        p,
+        Permission::ReadMessages | Permission::Network | Permission::Sounds
+    )
+}
+
+/// Statically check a WebAssembly module against its manifest, exactly
+/// like Skycord does before running it: valid module, only `skycord.*`
+/// imports, each import covered by a declared permission, and the
+/// required `skycord_init` export present.
+pub fn check_module(manifest: &PluginManifest, wasm: &[u8]) -> Vec<String> {
+    let mut problems = Vec::new();
+    for p in &manifest.permissions {
+        if !host_supports(*p) {
+            problems.push(format!(
+                "permission `{}` is not available in host API v1",
+                serde_json::to_value(p)
+                    .ok()
+                    .and_then(|v| v.as_str().map(str::to_owned))
+                    .unwrap_or_default()
+            ));
+        }
+    }
+    if let Err(e) = wasmparser::Validator::new().validate_all(wasm) {
+        problems.push(format!("invalid WebAssembly module: {e}"));
+        return problems;
+    }
+    let mut has_init = false;
+    for payload in wasmparser::Parser::new(0).parse_all(wasm) {
+        match payload {
+            Ok(wasmparser::Payload::ImportSection(reader)) => {
+                for imp in reader.into_iter().flatten() {
+                    let full = format!("{}.{}", imp.module, imp.name);
+                    if imp.module != "skycord" {
+                        problems.push(format!("unknown import `{full}`"));
+                        continue;
+                    }
+                    match HOST_FUNCTIONS.iter().find(|(n, _)| *n == imp.name) {
+                        None => problems.push(format!("unknown host function `{full}`")),
+                        Some((_, Some(p))) if !manifest.permissions.contains(p) => {
+                            problems.push(format!(
+                                "`{full}` needs the `{}` permission",
+                                serde_json::to_value(p)
+                                    .ok()
+                                    .and_then(|v| v.as_str().map(str::to_owned))
+                                    .unwrap_or_default()
+                            ))
+                        }
+                        _ => {}
+                    }
+                }
+            }
+            Ok(wasmparser::Payload::ExportSection(reader)) => {
+                for exp in reader.into_iter().flatten() {
+                    if exp.name == "skycord_init" {
+                        has_init = true;
+                    }
+                }
+            }
+            Err(e) => problems.push(format!("cannot read module: {e}")),
+            _ => {}
+        }
+    }
+    if !has_init {
+        problems.push("module does not export `skycord_init`".into());
+    }
+    problems
+}
+
 /// Result of checking one plugin's dependencies against what is installed.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(tag = "status", rename_all = "kebab-case")]

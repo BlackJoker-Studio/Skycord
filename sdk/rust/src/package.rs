@@ -111,6 +111,14 @@ fn check_file(root: &Path, rel: &str, max: u64, field: &str, issues: &mut Vec<Va
     }
 }
 
+fn read_head(p: &Path) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    let mut buf = vec![0u8; 16];
+    let n = fs::File::open(p)?.read(&mut buf)?;
+    buf.truncate(n);
+    Ok(buf)
+}
+
 fn sdk_issues(e: SdkError) -> Vec<ValidationIssue> {
     match e {
         SdkError::Invalid(v) => v,
@@ -189,16 +197,28 @@ pub fn validate_dir(root: &Path) -> Result<ValidatedPackage, Vec<ValidationIssue
         }
         Manifest::Soundpack(s) => {
             for (ev, f) in &s.sounds {
-                check_file(
-                    root,
-                    f,
-                    MAX_SOUND_BYTES,
-                    &format!("sounds.{}", ev.key()),
-                    &mut issues,
-                );
+                let field = format!("sounds.{}", ev.key());
+                check_file(root, f, MAX_SOUND_BYTES, &field, &mut issues);
+                let ext = f.rsplit('.').next().unwrap_or("");
+                if let Ok(head) = read_head(&root.join(f)) {
+                    if !crate::soundpack::audio_magic_ok(ext, &head) {
+                        issues.push(issue(
+                            field,
+                            "file.content",
+                            format!("`{f}` is not a valid .{ext} file"),
+                        ));
+                    }
+                }
             }
         }
-        Manifest::Plugin(p) => check_file(root, &p.entry, 16 * 1024 * 1024, "entry", &mut issues),
+        Manifest::Plugin(p) => {
+            check_file(root, &p.entry, 16 * 1024 * 1024, "entry", &mut issues);
+            if let Ok(wasm) = fs::read(root.join(&p.entry)) {
+                for problem in crate::plugin::check_module(p, &wasm) {
+                    issues.push(issue("entry", "plugin.module", problem));
+                }
+            }
+        }
     }
 
     if issues.is_empty() {
