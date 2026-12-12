@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "dev.example.hello-skycord",
+  "name": { "en": "Hello Skycord (example)", "de": "Hallo Skycord (Beispiel)" },
+  "version": "0.1.0",
+  "author": "Skycord",
+  "license": "MIT",
+  "minSkycord": "0.1.0",
+  "description": {
+    "en": "Example manifest showing permissions and settings. The module is an empty WebAssembly stub until the plugin runtime ships.",
+    "de": "Beispiel-Manifest mit Berechtigungen und Einstellungen. Das Modul ist ein leerer WebAssembly-Rumpf, bis die Plugin-Laufzeit erscheint."
+  },
+  "entry": "plugin.wasm",
+  "permissions": ["settings", "notifications"],
+  "settings": [
+    { "key": "greeting", "label": { "en": "Greeting", "de": "Begrüßung" }, "type": "text", "default": "Hello!" },
+    { "key": "style", "label": { "en": "Style", "de": "Stil" }, "type": "choice", "options": ["classic", "modern"], "default": "classic" }
+  ]
+}
