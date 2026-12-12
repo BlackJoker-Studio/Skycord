@@ -64,6 +64,17 @@ impl SoundEvent {
     }
 }
 
+/// Check that the file content matches its audio extension, so renamed
+/// executables or other files cannot pose as sounds.
+pub fn audio_magic_ok(ext: &str, b: &[u8]) -> bool {
+    match ext.to_ascii_lowercase().as_str() {
+        "wav" => b.len() >= 12 && &b[0..4] == b"RIFF" && &b[8..12] == b"WAVE",
+        "ogg" => b.starts_with(b"OggS"),
+        "mp3" => b.starts_with(b"ID3") || (b.len() >= 2 && b[0] == 0xFF && (b[1] & 0xE0) == 0xE0),
+        _ => false,
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct SoundpackManifest {
@@ -133,6 +144,17 @@ mod tests {
             );
             assert!(SoundpackManifest::from_json(&src).is_err(), "{f}");
         }
+    }
+
+    #[test]
+    fn magic_bytes() {
+        assert!(audio_magic_ok("wav", b"RIFF\x24\0\0\0WAVEfmt "));
+        assert!(audio_magic_ok("ogg", b"OggS\0\x02"));
+        assert!(audio_magic_ok("mp3", b"ID3\x04"));
+        assert!(audio_magic_ok("mp3", &[0xFF, 0xFB, 0x90]));
+        assert!(!audio_magic_ok("wav", b"MZ\x90\0"));
+        assert!(!audio_magic_ok("ogg", b"RIFF"));
+        assert!(!audio_magic_ok("exe", b"MZ"));
     }
 
     #[test]

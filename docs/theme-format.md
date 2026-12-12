@@ -46,6 +46,8 @@ Each token compiles to a CSS custom property. Tokens you leave out use the defau
 | `color.surfaceAlt` | `--sky-color-surface-alt` | color | `#e6edf3` |
 | `color.sidebar` | `--sky-color-sidebar` | color | `#eef3f7` |
 | `color.titlebar` | `--sky-color-titlebar` | color | `#d9e6f0` |
+| `color.titlebarText` | `--sky-color-titlebar-text` | color | `#1f2a33` |
+| `color.chatBackground` | `--sky-color-chat-background` | color | `#ffffff` |
 | `color.text` | `--sky-color-text` | color | `#1f2a33` |
 | `color.textMuted` | `--sky-color-text-muted` | color | `#5d6b77` |
 | `color.link` | `--sky-color-link` | color | `#0b6fb3` |
@@ -72,9 +74,28 @@ Each token compiles to a CSS custom property. Tokens you leave out use the defau
 | `spacing.listRow` | `--sky-spacing-list-row` | length | `28px` |
 | `animation.duration` | `--sky-animation-duration` | duration | `120ms` |
 | `layout.hideServerBar` | `--sky-layout-hide-server-bar` | flag | `false` |
+| `layout.compact` | `--sky-layout-compact` | flag | `false` |
+| `layout.showTimestamps` | `--sky-layout-show-timestamps` | flag | `true` |
+| `layout.bubbles` | `--sky-layout-bubbles` | flag | `true` |
 <!-- tokens:end -->
 
-`layout.hideServerBar` is applied in Discord through a CSS style query and is experimental.
+Tokens added in SDK 0.2 – `color.titlebarText`, `color.chatBackground`, `layout.compact`, `layout.showTimestamps`, `layout.bubbles` – require `"minSkycord": "0.2.0"` (the validator enforces this, because older Skycord versions reject unknown tokens). Pre-releases count as their release: a theme requiring `0.2.0` runs on `0.2.0-alpha.1`.
+
+The `layout.*` switches are applied in Discord through CSS style queries; see [integration.md](integration.md) for what is reliable and what is best-effort.
+
+## Official themes
+
+| Theme | Character |
+| --- | --- |
+| Classic 2009 | dense lists, transcript without bubbles, Tahoma, square-ish avatars |
+| Classic 2012 | reference look: blue header, white content, soft bubbles |
+| Classic 2015 | flatter, bright cyan-blue, roomy rounded bubbles |
+| Classic Dark | deep blue-grey surfaces, calm blue accents, no neon |
+| Modern Classic | classic structure, softer blue, generous radii |
+
+## Theme Studio
+
+The launcher's **Theme Studio** edits every token visually with a live preview, can add a chat background image (PNG/JPG/WebP, max. 4 MiB, content-checked) and saves the result as a regular theme package in the `user.*` namespace. Saved themes pass the same validation as imported ones and can be exported as `.skypkg`.
 
 ## Stylesheet rules
 

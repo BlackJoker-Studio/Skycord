@@ -1,7 +1,8 @@
 # Plugins
 
-| Folder | Id | Status |
+| Folder | Id | Permissions |
 | --- | --- | --- |
-| `examples/hello-skycord/` | `dev.example.hello-skycord` | example manifest; `plugin.wasm` is an empty stub |
+| `examples/message-size/` | `dev.example.message-size` | settings, styles |
+| `examples/hello-skycord/` | `dev.example.hello-skycord` | settings, notifications |
 
-Plugins can be installed and validated in Skycord 0.1; executing them requires the planned WebAssembly runtime. Format: [docs/plugin-format.md](../docs/plugin-format.md).
+Both are written in the WebAssembly text format (`plugin.wat`); `plugin.wasm` is built from it with `cargo run -p skycord-wat2wasm` and CI checks that the two match. They run in Skycord's WebAssembly sandbox since v0.2.0. Format and host API: [docs/plugin-format.md](../docs/plugin-format.md).

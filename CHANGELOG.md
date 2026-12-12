@@ -2,7 +2,28 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org).
 
-## [Unreleased] – 0.1.0-alpha
+## [0.2.0-alpha.1] – Classic Revival (in testing)
+
+### Added
+- **In-app updater** using the official Tauri 2 updater plugin: stable/beta/alpha channels from `updates/<channel>.json` in this repository, signed artifacts verified against the public key built into Skycord (`requireSignedVersion` against downgrade tricks), download progress in %, MB and MB/s, release notes, automatic restart, optional automatic installation, start-up check, tray notice, database snapshot before every update and automatic recovery.
+- Release pipeline: signed draft releases, manifests published only after a maintainer publishes the release, never downgrading a channel.
+- Four new official themes: Classic 2009, Classic 2015, Classic Dark, Modern Classic; Classic 2012 updated.
+- SDK 0.2.0: tokens `color.titlebarText`, `color.chatBackground`, `layout.compact`, `layout.showTimestamps`, `layout.bubbles` (need `minSkycord` 0.2.0); audio content (magic-byte) checks; static WebAssembly plugin checks; `skycord-wat2wasm` tool; pre-releases now satisfy their release in compatibility checks.
+- Plugin host API v1 with two runnable example plugins (`message-size`, `hello-skycord`).
+- Docs: updates, plugin host ABI, integration feasibility (CSS limits, sound-event analysis), testing status, AI-assisted development.
+- CI: cargo-deny licence/advisory checks, example plugin binary checks, manifest generator tests.
+
+### Launcher (closed source, shipped in releases)
+- Theme Studio, soundpack creator, WebAssembly plugin runtime with permissions, limits, auto-disable and developer mode.
+- Classic blue title bar, classic scrollbars, dark mode, responsive layout, typing-dots loading animation, error dialogs, compact overview.
+- Integration restored automatically after Discord updates (only where you consented), map revision 2.
+
+### Known limitations
+- The Discord integration is not yet confirmed on a real Discord client.
+- Sounds are not yet played on Discord events.
+- v0.1.0 cannot update itself; install v0.2.0-alpha.1 over it once.
+
+## [0.1.0] – first alpha
 
 ### Added
 - Extension SDK 0.1.0: manifest formats for themes, plugins and soundpacks (schema 1), validation rules, stylesheet checker, package validator and the `skycord-validate` CLI.

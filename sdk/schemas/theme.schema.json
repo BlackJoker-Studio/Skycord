@@ -85,6 +85,16 @@
           "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
           "default": "#d9e6f0"
         },
+        "color.titlebarText": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#1f2a33"
+        },
+        "color.chatBackground": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#ffffff"
+        },
         "color.text": {
           "type": "string",
           "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
@@ -214,6 +224,21 @@
           "type": "string",
           "pattern": "^(true|false)$",
           "default": "false"
+        },
+        "layout.compact": {
+          "type": "string",
+          "pattern": "^(true|false)$",
+          "default": "false"
+        },
+        "layout.showTimestamps": {
+          "type": "string",
+          "pattern": "^(true|false)$",
+          "default": "true"
+        },
+        "layout.bubbles": {
+          "type": "string",
+          "pattern": "^(true|false)$",
+          "default": "true"
         }
       }
     },

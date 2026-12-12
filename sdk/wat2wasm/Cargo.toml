@@ -1,0 +1,13 @@
+[package]
+name = "skycord-wat2wasm"
+description = "Build Skycord plugins written in the WebAssembly text format (.wat)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+wat = "1.243"

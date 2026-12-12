@@ -1,19 +1,32 @@
 {
   "schema": 1,
   "id": "dev.example.hello-skycord",
-  "name": { "en": "Hello Skycord (example)", "de": "Hallo Skycord (Beispiel)" },
-  "version": "0.1.0",
+  "name": {
+    "en": "Hello Skycord (example)",
+    "de": "Hallo Skycord (Beispiel)"
+  },
+  "version": "0.2.0",
   "author": "Skycord",
   "license": "MIT",
-  "minSkycord": "0.1.0",
+  "minSkycord": "0.2.0",
   "description": {
-    "en": "Example manifest showing permissions and settings. The module is an empty WebAssembly stub until the plugin runtime ships.",
-    "de": "Beispiel-Manifest mit Berechtigungen und Einstellungen. Das Modul ist ein leerer WebAssembly-Rumpf, bis die Plugin-Laufzeit erscheint."
+    "en": "Minimal example: logs a message and shows your greeting as a launcher notification (settings + notifications).",
+    "de": "Minimales Beispiel: schreibt ins Protokoll und zeigt deine Begrüßung als Hinweis im Launcher (Einstellungen + Benachrichtigungen)."
   },
   "entry": "plugin.wasm",
-  "permissions": ["settings", "notifications"],
+  "permissions": [
+    "settings",
+    "notifications"
+  ],
   "settings": [
-    { "key": "greeting", "label": { "en": "Greeting", "de": "Begrüßung" }, "type": "text", "default": "Hello!" },
-    { "key": "style", "label": { "en": "Style", "de": "Stil" }, "type": "choice", "options": ["classic", "modern"], "default": "classic" }
+    {
+      "key": "greeting",
+      "label": {
+        "en": "Greeting",
+        "de": "Begrüßung"
+      },
+      "type": "text",
+      "default": "Hallo aus dem Skycord-Plugin!"
+    }
   ]
 }

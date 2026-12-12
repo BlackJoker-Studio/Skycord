@@ -1,0 +1,67 @@
+name: Publish update manifests
+
+# Runs when a maintainer publishes a (draft) release after testing it.
+# Reads the signed updater artifacts of that release and updates
+# updates/<channel>.json, which installed Skycord apps poll.
+# No secrets are needed: signatures come from the release assets and the
+# workflow only writes to this repository with the built-in token.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to (re)publish, e.g. v0.2.0-alpha.1
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-manifests
+  cancel-in-progress: false
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Collect signed assets
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rel
+          gh release view "$TAG" --json body,publishedAt,assets > /tmp/rel/release.json
+          jq -r .body /tmp/rel/release.json > /tmp/rel/notes.md
+          args=()
+          while read -r name url; do
+            case "$name" in
+              *.sig) gh release download "$TAG" -p "$name" -D /tmp/rel --clobber
+                     args+=(--sig "${name}=/tmp/rel/${name}") ;;
+              *_x64-setup.exe|*_amd64.AppImage) args+=(--asset "${name}=${url}") ;;
+            esac
+          done < <(jq -r '.assets[] | "\(.name) \(.url)"' /tmp/rel/release.json)
+          printf '%q ' "${args[@]}" > /tmp/rel/args
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "date=$(jq -r .publishedAt /tmp/rel/release.json)" >> "$GITHUB_OUTPUT"
+      - name: Write manifests (never downgrades)
+        run: |
+          set +e
+          eval python3 scripts/update_manifest.py --tag "${{ steps.collect.outputs.tag }}" \
+            --pub-date "${{ steps.collect.outputs.date }}" --notes-file /tmp/rel/notes.md $(cat /tmp/rel/args)
+          code=$?
+          [ $code -eq 0 ] || [ $code -eq 3 ] || exit $code
+      - name: Commit
+        run: |
+          git config user.name "skycord-release-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates
+          if git diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
+          git commit -m "chore(updates): publish ${{ steps.collect.outputs.tag }} to update channels"
+          git push origin HEAD:main

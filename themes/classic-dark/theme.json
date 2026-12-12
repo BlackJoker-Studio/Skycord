@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "skycord.classic-dark",
+  "name": {
+    "en": "Classic Dark",
+    "de": "Classic Dark"
+  },
+  "version": "0.2.0",
+  "author": "Skycord",
+  "license": "MIT",
+  "minSkycord": "0.2.0",
+  "description": {
+    "en": "Classic layout for the evening: deep blue-grey surfaces, readable contrast and calm blue accents – no neon.",
+    "de": "Klassisches Layout für den Abend: tiefe blaugraue Flächen, gut lesbarer Kontrast und ruhige blaue Akzente – ohne Neon."
+  },
+  "tagline": {
+    "en": "Classic, after dark.",
+    "de": "Klassisch, nach Feierabend."
+  },
+  "appearance": "dark",
+  "soundpack": "skycord.classic-tones",
+  "tokens": {
+    "color.background": "#1c2530",
+    "color.surface": "#222d3a",
+    "color.surfaceAlt": "#2a3747",
+    "color.sidebar": "#19212b",
+    "color.titlebar": "#1f5596",
+    "color.titlebarText": "#ffffff",
+    "color.chatBackground": "#1c2530",
+    "color.text": "#e4ebf2",
+    "color.textMuted": "#9aabbb",
+    "color.link": "#6db3f5",
+    "color.accent": "#3d8ee6",
+    "color.accentText": "#ffffff",
+    "color.border": "#33465a",
+    "color.selection": "#2d5f97",
+    "color.bubbleIn": "#2a3747",
+    "color.bubbleInText": "#e4ebf2",
+    "color.bubbleOut": "#22507f",
+    "color.bubbleOutText": "#eef5fc",
+    "color.statusOnline": "#43b54f",
+    "color.statusIdle": "#e3a82a",
+    "color.statusDnd": "#e0524a",
+    "color.statusOffline": "#7d8c9a",
+    "color.danger": "#e0524a",
+    "font.family": "\"Segoe UI\", Tahoma, Arial, sans-serif",
+    "font.size": "13px",
+    "font.sizeSmall": "11px",
+    "radius.avatar": "50%",
+    "radius.bubble": "10px",
+    "radius.control": "5px",
+    "spacing.unit": "4px",
+    "spacing.listRow": "30px",
+    "animation.duration": "120ms",
+    "layout.hideServerBar": "false",
+    "layout.compact": "false",
+    "layout.showTimestamps": "true",
+    "layout.bubbles": "true"
+  }
+}
