@@ -15,6 +15,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: scripts/check-public-tree.sh
+      - name: Update manifest generator tests
+        run: python3 scripts/test_update_manifest.py
 
   sdk:
     name: SDK (${{ matrix.os }})
@@ -33,7 +35,22 @@ jobs:
       - run: cargo test --all
       - name: Validate official and example extensions
         shell: bash
-        run: cargo run -q -p skycord-validate -- themes/classic-2012 soundpacks/classic-tones plugins/examples/hello-skycord
+        run: cargo run -q -p skycord-validate -- themes/*/ soundpacks/classic-tones/ plugins/examples/*/
+      - name: Example plugin binaries match their source
+        shell: bash
+        run: |
+          for d in plugins/examples/*/; do
+            cargo run -q -p skycord-wat2wasm -- "$d/plugin.wat" "$d/plugin.wasm" --check
+          done
+
+  dependencies:
+    name: Licenses and advisories
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check advisories licenses sources bans
 
   generated:
     name: Generated files are up to date
