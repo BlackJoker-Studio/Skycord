@@ -1,0 +1,12 @@
+[package]
+name = "skycord-validate"
+description = "Validate Skycord themes, plugins and soundpacks exactly like Skycord does."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+skycord-sdk = { path = "../rust" }

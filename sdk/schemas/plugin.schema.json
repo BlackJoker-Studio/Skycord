@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/BlackJoker-Studio/Skycord/main/sdk/schemas/plugin.schema.json",
+  "title": "Skycord plugin manifest (schema 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "version",
+    "author",
+    "license",
+    "minSkycord",
+    "entry"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$",
+      "minLength": 3,
+      "maxLength": 64
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "description": {
+      "$ref": "#/$defs/text"
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX expression"
+    },
+    "minSkycord": {
+      "type": "string"
+    },
+    "homepage": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "entry": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/path"
+        },
+        {
+          "pattern": "\\.wasm$"
+        }
+      ]
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "settings",
+          "styles",
+          "sounds",
+          "notifications",
+          "read-messages",
+          "network"
+        ]
+      }
+    },
+    "network": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "description": "semver requirement"
+      }
+    },
+    "settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "type"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "type": {
+            "enum": [
+              "toggle",
+              "text",
+              "choice"
+            ]
+          },
+          "default": {},
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z]{2}$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9_.\\-/]+$",
+      "maxLength": 200
+    }
+  }
+}

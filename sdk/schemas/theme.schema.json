@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/BlackJoker-Studio/Skycord/main/sdk/schemas/theme.schema.json",
+  "title": "Skycord theme manifest (schema 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "name",
+    "version",
+    "author",
+    "license",
+    "minSkycord",
+    "appearance"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$",
+      "minLength": 3,
+      "maxLength": 64
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version"
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "description": {
+      "$ref": "#/$defs/text"
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX expression"
+    },
+    "minSkycord": {
+      "type": "string"
+    },
+    "homepage": {
+      "type": "string",
+      "pattern": "^https://"
+    },
+    "appearance": {
+      "enum": [
+        "light",
+        "dark"
+      ]
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "color.background": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#ffffff"
+        },
+        "color.surface": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#f4f7fa"
+        },
+        "color.surfaceAlt": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#e6edf3"
+        },
+        "color.sidebar": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#eef3f7"
+        },
+        "color.titlebar": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#d9e6f0"
+        },
+        "color.text": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#1f2a33"
+        },
+        "color.textMuted": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#5d6b77"
+        },
+        "color.link": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#0b6fb3"
+        },
+        "color.accent": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#1688d6"
+        },
+        "color.accentText": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#ffffff"
+        },
+        "color.border": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#c5d3de"
+        },
+        "color.selection": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#cfe6f7"
+        },
+        "color.bubbleIn": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#ffffff"
+        },
+        "color.bubbleInText": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#1f2a33"
+        },
+        "color.bubbleOut": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#dff1fc"
+        },
+        "color.bubbleOutText": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#1f2a33"
+        },
+        "color.statusOnline": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#5cb531"
+        },
+        "color.statusIdle": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#f4b400"
+        },
+        "color.statusDnd": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#d93a3a"
+        },
+        "color.statusOffline": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#9aa7b2"
+        },
+        "color.danger": {
+          "type": "string",
+          "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
+          "default": "#c62f2f"
+        },
+        "font.family": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9 ,\\\"'-]+$",
+          "default": "\"Segoe UI\", Tahoma, Arial, sans-serif"
+        },
+        "font.size": {
+          "type": "string",
+          "pattern": "^(0|[0-9]{1,4}(\\.[0-9]{1,3})?(px|rem|em|%))$",
+          "default": "13px"
+        },
+        "font.sizeSmall": {
+          "type": "string",
+          "pattern": "^(0|[0-9]{1,4}(\\.[0-9]{1,3})?(px|rem|em|%))$",
+          "default": "11px"
+        },
+        "radius.avatar": {
+          "type": "string",
+          "pattern": "^(0|[0-9]{1,4}(\\.[0-9]{1,3})?(px|rem|em|%))$",
+          "default": "50%"
+        },
+        "radius.bubble": {
+          "type": "string",
+          "pattern": "^(0|[0-9]{1,4}(\\.[0-9]{1,3})?(px|rem|em|%))$",
+          "default": "6px"
+        },
+        "radius.control": {
+          "type": "string",
+          "pattern": "^(0|[0-9]{1,4}(\\.[0-9]{1,3})?(px|rem|em|%))$",
+          "default": "3px"
+        },
+        "spacing.unit": {
+          "type": "string",
+          "pattern": "^(0|[0-9]{1,4}(\\.[0-9]{1,3})?(px|rem|em|%))$",
+          "default": "4px"
+        },
+        "spacing.listRow": {
+          "type": "string",
+          "pattern": "^(0|[0-9]{1,4}(\\.[0-9]{1,3})?(px|rem|em|%))$",
+          "default": "28px"
+        },
+        "animation.duration": {
+          "type": "string",
+          "pattern": "^[0-9]{1,4}ms$",
+          "default": "120ms"
+        },
+        "layout.hideServerBar": {
+          "type": "string",
+          "pattern": "^(true|false)$",
+          "default": "false"
+        }
+      }
+    },
+    "stylesheet": {
+      "$ref": "#/$defs/path"
+    },
+    "preview": {
+      "$ref": "#/$defs/path"
+    },
+    "soundpack": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$",
+      "minLength": 3,
+      "maxLength": 64
+    },
+    "tagline": {
+      "$ref": "#/$defs/text"
+    }
+  },
+  "$defs": {
+    "text": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z]{2}$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9_.\\-/]+$",
+      "maxLength": 200
+    }
+  }
+}

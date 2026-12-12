@@ -1,0 +1,16 @@
+[package]
+name = "skycord-sdk"
+description = "Public extension SDK for Skycord: manifest formats, validation and the stable extension interface."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+semver = { version = "1", features = ["serde"] }
+thiserror = "2"
+regex = "1"
