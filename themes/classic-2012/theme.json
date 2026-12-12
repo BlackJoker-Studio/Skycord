@@ -5,13 +5,13 @@
     "en": "Classic 2012",
     "de": "Classic 2012"
   },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Skycord",
   "license": "MIT",
-  "minSkycord": "0.1.0",
+  "minSkycord": "0.2.0",
   "description": {
-    "en": "Bright blue-and-white desktop messenger look with compact lists, soft chat bubbles and round avatars.",
-    "de": "Heller blau-weißer Desktop-Messenger-Look mit kompakten Listen, dezenten Chatblasen und runden Profilbildern."
+    "en": "The reference look: blue header, white content, soft chat bubbles, compact contact list and round avatars.",
+    "de": "Der Referenz-Look: blaue Kopfzeile, weiße Inhaltsflächen, sanfte Chatblasen, kompakte Kontaktliste und runde Profilbilder."
   },
   "tagline": {
     "en": "Modern Discord. Classic Experience.",
@@ -50,6 +50,11 @@
     "spacing.unit": "4px",
     "spacing.listRow": "30px",
     "animation.duration": "120ms",
-    "layout.hideServerBar": "false"
+    "layout.hideServerBar": "false",
+    "color.titlebarText": "#ffffff",
+    "color.chatBackground": "#ffffff",
+    "layout.compact": "false",
+    "layout.showTimestamps": "true",
+    "layout.bubbles": "true"
   }
 }

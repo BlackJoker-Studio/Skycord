@@ -2,8 +2,10 @@
 
 | Folder | Id | Status |
 | --- | --- | --- |
-| `classic-2012/` | `skycord.classic-2012` | official, bundled with the launcher |
-
-Planned official themes: Classic 2009, Classic 2015, Classic Dark, Modern Classic.
+| `classic-2009/` | `skycord.classic-2009` | official, bundled |
+| `classic-2012/` | `skycord.classic-2012` | official, bundled |
+| `classic-2015/` | `skycord.classic-2015` | official, bundled |
+| `classic-dark/` | `skycord.classic-dark` | official, bundled |
+| `modern-classic/` | `skycord.modern-classic` | official, bundled |
 
 Format: [docs/theme-format.md](../docs/theme-format.md). Validate with `cargo run -p skycord-validate -- themes/<folder>`.

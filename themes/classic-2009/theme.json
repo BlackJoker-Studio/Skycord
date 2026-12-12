@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "skycord.classic-2009",
+  "name": {
+    "en": "Classic 2009",
+    "de": "Classic 2009"
+  },
+  "version": "0.2.0",
+  "author": "Skycord",
+  "license": "MIT",
+  "minSkycord": "0.2.0",
+  "description": {
+    "en": "Early desktop messenger style: dense lists, conversation as a plain transcript without bubbles, square-ish avatars and Tahoma.",
+    "de": "Früher Desktop-Messenger-Stil: dichte Listen, Unterhaltung als schlichtes Protokoll ohne Blasen, eckigere Profilbilder und Tahoma."
+  },
+  "tagline": {
+    "en": "Compact and to the point.",
+    "de": "Kompakt und auf den Punkt."
+  },
+  "appearance": "light",
+  "soundpack": "skycord.classic-tones",
+  "tokens": {
+    "color.background": "#ffffff",
+    "color.surface": "#eef4fa",
+    "color.surfaceAlt": "#dde9f5",
+    "color.sidebar": "#e7f0f9",
+    "color.titlebar": "#4b8fd6",
+    "color.titlebarText": "#ffffff",
+    "color.chatBackground": "#ffffff",
+    "color.text": "#1a1a1a",
+    "color.textMuted": "#5f6b76",
+    "color.link": "#0b5fb8",
+    "color.accent": "#2a7bd0",
+    "color.accentText": "#ffffff",
+    "color.border": "#a9c3dd",
+    "color.selection": "#3d86d4",
+    "color.bubbleIn": "#ffffff",
+    "color.bubbleInText": "#1a1a1a",
+    "color.bubbleOut": "#ffffff",
+    "color.bubbleOutText": "#1a1a1a",
+    "color.statusOnline": "#3aa52b",
+    "color.statusIdle": "#e9a915",
+    "color.statusDnd": "#cf2f2f",
+    "color.statusOffline": "#9aa5ae",
+    "color.danger": "#c0302b",
+    "font.family": "Tahoma, Verdana, \"Segoe UI\", sans-serif",
+    "font.size": "12px",
+    "font.sizeSmall": "11px",
+    "radius.avatar": "4px",
+    "radius.bubble": "0",
+    "radius.control": "2px",
+    "spacing.unit": "3px",
+    "spacing.listRow": "22px",
+    "animation.duration": "80ms",
+    "layout.hideServerBar": "false",
+    "layout.compact": "true",
+    "layout.showTimestamps": "true",
+    "layout.bubbles": "false"
+  }
+}

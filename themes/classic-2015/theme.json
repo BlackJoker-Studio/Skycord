@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "skycord.classic-2015",
+  "name": {
+    "en": "Classic 2015",
+    "de": "Classic 2015"
+  },
+  "version": "0.2.0",
+  "author": "Skycord",
+  "license": "MIT",
+  "minSkycord": "0.2.0",
+  "description": {
+    "en": "The flatter late classic era: bright cyan-blue, roomy rounded bubbles, larger text and calm white space.",
+    "de": "Die flachere späte Classic-Ära: helles Cyanblau, großzügige runde Blasen, größere Schrift und ruhiger Weißraum."
+  },
+  "tagline": {
+    "en": "Light, airy, friendly.",
+    "de": "Hell, luftig, freundlich."
+  },
+  "appearance": "light",
+  "soundpack": "skycord.classic-tones",
+  "tokens": {
+    "color.background": "#ffffff",
+    "color.surface": "#f5f9fc",
+    "color.surfaceAlt": "#e9f3fa",
+    "color.sidebar": "#f2f7fb",
+    "color.titlebar": "#12a3e8",
+    "color.titlebarText": "#ffffff",
+    "color.chatBackground": "#ffffff",
+    "color.text": "#202b33",
+    "color.textMuted": "#6c7a86",
+    "color.link": "#0a8bd0",
+    "color.accent": "#12a3e8",
+    "color.accentText": "#ffffff",
+    "color.border": "#d6e5ef",
+    "color.selection": "#2fb0ec",
+    "color.bubbleIn": "#eef3f7",
+    "color.bubbleInText": "#202b33",
+    "color.bubbleOut": "#c9ecfc",
+    "color.bubbleOutText": "#13303f",
+    "color.statusOnline": "#7ac143",
+    "color.statusIdle": "#f8b322",
+    "color.statusDnd": "#e0403d",
+    "color.statusOffline": "#b6c0c8",
+    "color.danger": "#d9403b",
+    "font.family": "\"Segoe UI\", Tahoma, Arial, sans-serif",
+    "font.size": "14px",
+    "font.sizeSmall": "12px",
+    "radius.avatar": "50%",
+    "radius.bubble": "16px",
+    "radius.control": "14px",
+    "spacing.unit": "5px",
+    "spacing.listRow": "34px",
+    "animation.duration": "160ms",
+    "layout.hideServerBar": "false",
+    "layout.compact": "false",
+    "layout.showTimestamps": "true",
+    "layout.bubbles": "true"
+  }
+}
