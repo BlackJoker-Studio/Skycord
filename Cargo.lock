@@ -172,7 +172,7 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror",
- "wasmparser 0.243.0",
+ "wasmparser",
 ]
 
 [[package]]
@@ -239,17 +239,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "574848c680febb315739f766586b322da8ef271572c495ff5504c780d5de40ad"
 dependencies = [
  "leb128fmt",
- "wasmparser 0.264.0",
-]
-
-[[package]]
-name = "wasmparser"
-version = "0.243.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f6d8db401b0528ec316dfbe579e6ab4152d61739cfe076706d2009127970159d"
-dependencies = [
- "bitflags",
- "indexmap",
+ "wasmparser",
 ]
 
 [[package]]
