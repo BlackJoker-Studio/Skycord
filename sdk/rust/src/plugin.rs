@@ -211,7 +211,14 @@ pub fn check_module(manifest: &PluginManifest, wasm: &[u8]) -> Vec<String> {
     for payload in wasmparser::Parser::new(0).parse_all(wasm) {
         match payload {
             Ok(wasmparser::Payload::ImportSection(reader)) => {
-                for imp in reader.into_iter().flatten() {
+                for imp in reader.into_imports() {
+                    let imp = match imp {
+                        Ok(i) => i,
+                        Err(e) => {
+                            problems.push(format!("unreadable import section: {e}"));
+                            break;
+                        }
+                    };
                     let full = format!("{}.{}", imp.module, imp.name);
                     if imp.module != "skycord" {
                         problems.push(format!("unknown import `{full}`"));
