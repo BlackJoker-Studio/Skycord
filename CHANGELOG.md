@@ -2,6 +2,16 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+- SDK: sound events `notification`, `user-joined`, `user-left` (need `minSkycord` 0.2.0).
+- Classic Tones 0.2.0: synthesised sounds for the new events (CC0, deterministic).
+- `themes/examples/my-first-theme`: documented starter theme.
+
+### Fixed
+- CI validates every folder that contains a `theme.json`, including examples.
+
 ## [0.2.0-alpha.1] – Classic Revival (in testing)
 
 ### Added
