@@ -1,11 +1,14 @@
 {
   "schema": 1,
   "id": "skycord.classic-tones",
-  "name": { "en": "Classic Tones", "de": "Classic Tones" },
-  "version": "0.1.0",
+  "name": {
+    "en": "Classic Tones",
+    "de": "Classic Tones"
+  },
+  "version": "0.2.0",
   "author": "Skycord",
   "license": "CC0-1.0",
-  "minSkycord": "0.1.0",
+  "minSkycord": "0.2.0",
   "description": {
     "en": "Soft, nostalgic notification tones, synthesised from scratch for Skycord.",
     "de": "Dezente, nostalgische Hinweistöne – eigens für Skycord synthetisiert."
@@ -21,6 +24,9 @@
     "friend-offline": "sounds/friend-offline.wav",
     "connected": "sounds/connected.wav",
     "disconnected": "sounds/disconnected.wav",
-    "startup": "sounds/startup.wav"
+    "startup": "sounds/startup.wav",
+    "notification": "sounds/notification.wav",
+    "user-joined": "sounds/user-joined.wav",
+    "user-left": "sounds/user-left.wav"
   }
 }

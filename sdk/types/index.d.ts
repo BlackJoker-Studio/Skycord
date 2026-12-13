@@ -57,7 +57,9 @@ export interface PluginManifest extends CommonManifest {
 
 export type SoundEvent =
   | 'call-incoming' | 'call-outgoing' | 'call-accepted' | 'call-ended' | 'message-received'
-  | 'mention' | 'friend-online' | 'friend-offline' | 'connected' | 'disconnected' | 'startup';
+  | 'mention' | 'friend-online' | 'friend-offline' | 'connected' | 'disconnected' | 'startup'
+  // since SDK 0.2 (needs minSkycord 0.2.0)
+  | 'notification' | 'user-joined' | 'user-left';
 
 export interface SoundpackManifest extends CommonManifest {
   sounds: Partial<Record<SoundEvent, string>>;

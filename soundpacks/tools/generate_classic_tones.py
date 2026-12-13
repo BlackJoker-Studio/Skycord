@@ -67,6 +67,10 @@ SOUNDS = {
     "friend-offline": lambda: seq(tone([783.99], 0.12, vol=0.3), tone([587.33], 0.25, vol=0.3)),
     "connected": lambda: seq(bell(523.25, 0.1), bell(659.25, 0.1), bell(783.99, 0.3)),
     "disconnected": lambda: seq(bell(783.99, 0.1), bell(659.25, 0.1), bell(415.3, 0.35)),
+    # added in 0.2.0
+    "notification": lambda: seq(bell(880.0, 0.1, vol=0.35), bell(1174.66, 0.28, vol=0.3)),
+    "user-joined": lambda: seq(tone([493.88], 0.09, vol=0.3), tone([659.25], 0.09, vol=0.3), tone([987.77], 0.22, vol=0.3)),
+    "user-left": lambda: seq(tone([987.77], 0.09, vol=0.28), tone([659.25], 0.09, vol=0.28), tone([493.88], 0.22, vol=0.28)),
     "startup": lambda: seq(
         tone([392.0], 0.14, vol=0.3), tone([523.25], 0.14, vol=0.3), tone([659.25], 0.14, vol=0.3),
         tone([523.25, 659.25, 783.99, 1046.5], 0.7, release=0.5, vol=0.35),

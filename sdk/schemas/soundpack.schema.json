@@ -164,6 +164,36 @@
               "pattern": "\\.(wav|ogg|mp3)$"
             }
           ]
+        },
+        "notification": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "pattern": "\\.(wav|ogg|mp3)$"
+            }
+          ]
+        },
+        "user-joined": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "pattern": "\\.(wav|ogg|mp3)$"
+            }
+          ]
+        },
+        "user-left": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/path"
+            },
+            {
+              "pattern": "\\.(wav|ogg|mp3)$"
+            }
+          ]
         }
       }
     }

@@ -33,6 +33,11 @@ JSON schema: [`sdk/schemas/soundpack.schema.json`](../sdk/schemas/soundpack.sche
 | `connected` | connection established | |
 | `disconnected` | connection lost | |
 | `startup` | Skycord started | |
+| `notification` | general notification | |
+| `user-joined` | a user joins (e.g. a voice channel) | |
+| `user-left` | a user leaves | |
+
+`notification`, `user-joined` and `user-left` were added in SDK 0.2 and require `"minSkycord": "0.2.0"` (the validator enforces this, because older Skycord versions reject unknown events).
 
 Events may be left out. Formats: `wav`, `ogg`, `mp3`; max 2 MiB per file. Since SDK 0.2 the **file content is checked** as well (RIFF/WAVE, `OggS`, ID3 or MPEG frame sync), so a renamed file of another type is rejected.
 
