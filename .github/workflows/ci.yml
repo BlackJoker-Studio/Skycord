@@ -39,7 +39,7 @@ jobs:
       - name: Validate official and example extensions
         shell: bash
         # every folder with a theme.json, including themes/examples/*
-        run: cargo run -q -p skycord-validate -- $(find themes -name theme.json -printf '%h/ ' | sort) soundpacks/classic-tones/ plugins/examples/*/
+        run: cargo run -q -p skycord-validate -- --strict $(find themes -name theme.json -printf '%h/ ' | sort) soundpacks/classic-tones/ plugins/examples/*/
       - name: Example plugin binaries match their source
         shell: bash
         run: |

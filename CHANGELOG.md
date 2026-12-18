@@ -2,9 +2,18 @@
 
 All notable changes are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org).
 
-## [Unreleased]
+## [Unreleased] – 0.2.0-alpha.3 (in development)
 
 ### Added
+- SDK: `skycord_sdk::color` (colour parsing, WCAG contrast, contrast repair) and `skycord_sdk::palette` (derived `--sky-x-*` palette and contrast report) – theme engine 2.0.
+- SDK: token `effect.gradients` (subtle classic gradients; needs `minSkycord` 0.2.0, supported from Skycord 0.2.0-alpha.3).
+- `skycord-validate` prints a contrast report for themes; `--strict` fails text below 3:1. CI validates official themes with `--strict`.
+
+### Changed
+- All official themes reworked (0.3.0) and the SDK defaults ("Skycord Standard") tuned so that every theme passes the contrast check without warnings. Classic 2012 and Classic 2009 use subtle gradients.
+- Docs: results of the first manual test on a real Discord client, theme engine 2.0, support levels.
+
+### Added (earlier, 0.2.0-alpha.2)
 - SDK: sound events `notification`, `user-joined`, `user-left` (need `minSkycord` 0.2.0).
 - Classic Tones 0.2.0: synthesised sounds for the new events (CC0, deterministic).
 - `themes/examples/my-first-theme`: documented starter theme.

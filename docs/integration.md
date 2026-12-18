@@ -1,6 +1,39 @@
 # Discord integration – feasibility, status and limitations
 
-> **Real-world status (as of v0.2.0-alpha.2):** Skycord v0.1.0 was installed with the Windows installer and the **launcher started successfully on a real Windows PC**. The first real Windows test of v0.2.0-alpha.2 showed that the revision-1 bridge was never loaded (see below; fixed). The **revision-2 integration has not yet been confirmed** on a real Discord client. Everything below about the integration is tested against simulated Discord installations (asar archives, Electron mocks, a real Electron runtime with a stand-in app) and remains **experimental** until a real-client test is reported.
+> **Real-world status (as of v0.2.0-alpha.3):** The revision-2 bridge of v0.2.0-alpha.2 was tested by hand on a real Windows PC with the real Discord client (manual test, results below). The integration **works visibly**: theme switches and individual Theme Studio colours reach Discord. Display problems remained; theme engine 2.0 (style map revision 3, v0.2.0-alpha.3) addresses them but **has not yet been tested on a real Discord client**. Everything is **experimental** until confirmed there.
+
+## Manual test on a real Windows PC (v0.2.0-alpha.2, style map revision 2)
+
+Reported by the maintainer after testing with the real Discord client. Not everything was tested; this is the complete list of observations:
+
+| Observation | Result |
+| --- | --- |
+| Discord integration | works |
+| Switching themes | works |
+| Individual colours from the Theme Studio | partly applied |
+| Activity cards and buttons | change colour |
+| Discord's own red-black background | partly kept |
+| White text on light settings pages | partly unreadable |
+| Some elements | keep Discord's original colours |
+| Look in Discord vs. theme preview | not yet the same |
+
+What theme engine 2.0 changes in response (not yet re-tested on a real client):
+
+* **Discord's own colour themes** (gradient/colour app themes, darker, midnight) mixed their colours into the backgrounds. Skycord now switches that tint off and sets the app background layers explicitly while a Skycord theme is active. Discord's own setting is not changed.
+* **Text on light pages:** text and icon variables of both Discord naming generations (classic and the 2025 visual refresh) are mapped, and every text colour comes from a contrast-checked palette (below).
+* **Consistent colours:** backgrounds, text, borders, buttons, inputs, tooltips, menus and selections are all derived from the theme's tokens instead of being left to Discord.
+* **Preview:** the Theme Studio has a *Discord view* coloured with exactly the variables Skycord sets in Discord. Settings that Discord cannot show have no effect there either.
+
+## Theme engine 2.0 (since v0.2.0-alpha.3)
+
+1. **Derived palette.** From the theme's tokens Skycord derives hover and pressed states, readable text for every surface, input fields, tooltips, mentions, scrollbars and optional classic gradients (`effect.gradients`). The derivation is part of the public SDK (`skycord_sdk::palette`), so the validator, the Theme Studio and Discord use the same numbers.
+2. **Automatic contrast check.** Text/background pairs are checked against WCAG AA (4.5:1). Below the target, Skycord moves the text colour just far enough towards black or white – or, for white text on a brand colour (buttons, header bars), darkens the background slightly instead. Editors show the original ratio and the colour Skycord uses. `skycord-validate --strict` fails themes with text below 3:1.
+3. **Support levels per setting and per Discord area** – *full* (Discord's own variables or stable structures), *partial* (some places, or class-name fragments that Discord updates can break) and *preview only* (not possible with CSS). The launcher shows them next to every setting, on the theme page and in the Theme Studio, and never reports a preview-only setting as applied.
+4. **Safe fallback.** A theme that cannot be compiled is not handed to Discord: the neutral Skycord default is used and the launcher shows an error. Safe mode still inserts nothing at all.
+
+Areas covered by style map revision 3, with their level: friends list, direct messages, server list, channel list, header bars, member list, activity cards, settings, dialogs and tooltips (partial); chat area, buttons, context menus and input fields (full); Discord's own colour themes (partial – neutralised through their variables).
+
+Verified automatically with a real Electron runtime (Linux and Windows CI) against a page that uses Discord's variable names the way Discord does, including a red-black native colour theme: backgrounds, settings text contrast, tooltips and the removal of the native gradient. This proves the mechanics, not that Discord's current selectors still match – that needs the manual test above.
 
 ## How the bridge works (revision 2, since v0.2.0-alpha.2)
 
@@ -57,8 +90,8 @@ On Windows, Discord installs every update into a new `app-x.y.z` folder, which d
 | Classic context menus | `[role="menu"]`, `[role="menuitem"]` (ARIA) | **good** |
 | Classic message input | `[role="textbox"][contenteditable]` | **good** |
 | Optional timestamps (`layout.showTimestamps`) | `time[id^="message-timestamp-"]` + style query | **good** |
-| Compact / normal view (`layout.compact`) | `li[id^="chat-messages-"]` + style query | **good** |
-| Chat bubbles (`layout.bubbles`) | `[id^="message-content-"]` + style query | **good** for incoming style |
+| Compact / normal view (`layout.compact`) | `li[id^="chat-messages-"]` + style query | best-effort |
+| Chat bubbles (`layout.bubbles`) | `[id^="message-content-"]` + style query | best-effort, incoming style only |
 | Round avatars | `[class*="avatar"]` | best-effort |
 | Classic server navigation, hide server bar | `nav[class*="guilds_"]` | best-effort (hashed class names) |
 | Chat background image (Theme Studio) | `ol[data-list-id="chat-messages"]` | best-effort |

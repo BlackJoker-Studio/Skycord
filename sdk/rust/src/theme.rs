@@ -45,9 +45,9 @@ pub const TOKENS: &[(&str, TokenType, &str)] = &[
     ("color.titlebarText", TokenType::Color, "#1f2a33"),
     ("color.chatBackground", TokenType::Color, "#ffffff"),
     ("color.text", TokenType::Color, "#1f2a33"),
-    ("color.textMuted", TokenType::Color, "#5d6b77"),
+    ("color.textMuted", TokenType::Color, "#56646f"),
     ("color.link", TokenType::Color, "#0b6fb3"),
-    ("color.accent", TokenType::Color, "#1688d6"),
+    ("color.accent", TokenType::Color, "#1672bb"),
     ("color.accentText", TokenType::Color, "#ffffff"),
     ("color.border", TokenType::Color, "#c5d3de"),
     ("color.selection", TokenType::Color, "#cfe6f7"),
@@ -55,8 +55,8 @@ pub const TOKENS: &[(&str, TokenType, &str)] = &[
     ("color.bubbleInText", TokenType::Color, "#1f2a33"),
     ("color.bubbleOut", TokenType::Color, "#dff1fc"),
     ("color.bubbleOutText", TokenType::Color, "#1f2a33"),
-    ("color.statusOnline", TokenType::Color, "#5cb531"),
-    ("color.statusIdle", TokenType::Color, "#f4b400"),
+    ("color.statusOnline", TokenType::Color, "#3b962c"),
+    ("color.statusIdle", TokenType::Color, "#d99a00"),
     ("color.statusDnd", TokenType::Color, "#d93a3a"),
     ("color.statusOffline", TokenType::Color, "#9aa7b2"),
     ("color.danger", TokenType::Color, "#c62f2f"),
@@ -77,6 +77,7 @@ pub const TOKENS: &[(&str, TokenType, &str)] = &[
     ("layout.compact", TokenType::Flag, "false"),
     ("layout.showTimestamps", TokenType::Flag, "true"),
     ("layout.bubbles", TokenType::Flag, "true"),
+    ("effect.gradients", TokenType::Flag, "false"),
 ];
 
 /// Tokens introduced after SDK 0.1. Themes using them need
@@ -87,6 +88,8 @@ pub const TOKENS_SINCE_0_2: &[&str] = &[
     "layout.compact",
     "layout.showTimestamps",
     "layout.bubbles",
+    // since 0.2.0-alpha.3
+    "effect.gradients",
 ];
 
 pub fn token_type(name: &str) -> Option<TokenType> {
@@ -244,21 +247,19 @@ impl ThemeManifest {
             .collect()
     }
 
-    /// The `:root { --sky-…: … }` block for this theme.
+    /// The `:root { --sky-…: … }` block for this theme, including the
+    /// derived `--sky-x-*` palette (see [`crate::palette`]).
     pub fn token_css(&self) -> String {
-        let mut out = String::from(":root {\n");
-        out.push_str(&format!(
-            "  color-scheme: {};\n",
-            match self.appearance {
-                Appearance::Light => "light",
-                Appearance::Dark => "dark",
-            }
-        ));
-        for (name, value) in self.resolved_tokens() {
-            out.push_str(&format!("  {}: {};\n", css_var(name), value));
-        }
-        out.push_str("}\n");
-        out
+        crate::palette::root_css(&self.resolved_tokens(), self.is_dark())
+    }
+
+    pub fn is_dark(&self) -> bool {
+        matches!(self.appearance, Appearance::Dark)
+    }
+
+    /// Derived palette and contrast report for this theme.
+    pub fn analyze(&self) -> crate::palette::Derived {
+        crate::palette::derive(&self.resolved_tokens(), self.is_dark())
     }
 }
 

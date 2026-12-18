@@ -9,10 +9,12 @@
 //!
 //! The SDK never depends on the proprietary Skycord core.
 
+pub mod color;
 pub mod common;
 pub mod css;
 pub mod error;
 pub mod package;
+pub mod palette;
 pub mod plugin;
 pub mod soundpack;
 pub mod theme;
