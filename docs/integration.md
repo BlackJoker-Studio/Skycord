@@ -1,19 +1,44 @@
 # Discord integration – feasibility, status and limitations
 
-> **Real-world status (as of v0.2.0-alpha.1):** Skycord v0.1.0 was installed with the Windows installer and the **launcher started successfully on a real Windows PC**. The **Discord integration itself has not yet been confirmed** on a real Discord client. Everything below about the integration is tested against a simulated Discord installation (asar archive, Electron mocks) and remains **experimental** until a real-client test is reported.
+> **Real-world status (as of v0.2.0-alpha.2):** Skycord v0.1.0 was installed with the Windows installer and the **launcher started successfully on a real Windows PC**. The first real Windows test of v0.2.0-alpha.2 showed that the revision-1 bridge was never loaded (see below; fixed). The **revision-2 integration has not yet been confirmed** on a real Discord client. Everything below about the integration is tested against simulated Discord installations (asar archives, Electron mocks, a real Electron runtime with a stand-in app) and remains **experimental** until a real-client test is reported.
 
-## How bridge v1 works
+## How the bridge works (revision 2, since v0.2.0-alpha.2)
 
-Electron looks for `resources/app` before `resources/app.asar`. Skycord adds a small `app/` folder next to Discord's untouched `app.asar`:
+Electron searches `resources/` in this order: `app.asar`, then `app`, then `default_app.asar` ([Electron fuses documentation](https://www.electronjs.org/docs/latest/tutorial/fuses)).
+
+> **Fixed in v0.2.0-alpha.2:** revision 1 (v0.1.0 – v0.2.0-alpha.1) assumed the opposite order and put its loader into `app/` *next to* `app.asar`. Electron never loaded it, so the integration showed as installed but themes had no effect. The first real Windows test found this. Skycord now reports that layout as *installed but inactive* and offers *Repair*; with automatic restore enabled it is migrated when Skycord or Discord is started from the launcher.
+
+Revision 2 renames Discord's `app.asar` to `_app.asar` – the file content is not changed, its SHA-256 is recorded and verified – and places the loader where Electron looks:
+
+* normally in `resources/app/`;
+* if Discord's Electron has the fuse `OnlyLoadAppFromAsar` enabled, Electron only accepts a real archive, so the loader is packed into its own small `resources/app.asar` archive;
+* if the fuse `EnableEmbeddedAsarIntegrityValidation` is enabled, or the fuses cannot be read, **nothing is installed**. Skycord reads the fuses from Discord's executable (read-only) and never works around such a protection.
+
+The loader (folder or archive) contains:
 
 | File | Purpose |
 | --- | --- |
 | `package.json` | same `name`/`productName` as Discord's own (Electron derives the user-data folder from it, so logins and settings stay intact) |
 | `index.js` | loader: inserts Skycord's CSS into `discord.com` windows, then starts the original app |
 | `map.css` | versioned mapping from `--sky-*` tokens to Discord's CSS (revision 2 since v0.2.0) |
-| `skycord.json` | paths to the compiled CSS, safe-mode flag and log file |
+| `skycord.json` | paths to the compiled CSS, safe-mode flag, log file and status file |
+| `skycord-install.json` | layout and SHA-256 of the renamed original |
 
 The loader never runs code in Discord's web page (no preload, no `executeJavaScript`), makes no network requests and never reads tokens, cookies or messages. Errors are logged and swallowed so Discord always starts. Theme changes apply live.
+
+### Installed, loaded, working
+
+Skycord distinguishes three states and shows them on the *Discord* page:
+
+| State | Meaning | How Skycord knows |
+| --- | --- | --- |
+| installed | files are arranged so that Electron loads the loader | file layout, Electron fuses, loader version, original's checksum |
+| loaded | the loader runs inside a started Discord | the loader writes a small status file (versions, process id, a heartbeat every 30 s) into Skycord's data folder |
+| working | the current theme CSS was inserted into a `discord.com` window | the status file records the SHA-256 of the CSS it inserted; Skycord compares it with the current theme |
+
+The status file contains no content and no user data. After every theme change Skycord waits a few seconds for a running Discord to report the new hash and shows an error if it does not. *Check* lists every step; *Repair* restores a working arrangement. "Working" means the CSS was inserted – whether every element looks as intended on the current Discord build still needs a manual check on a real client ([#3](https://github.com/BlackJoker-Studio/Skycord/issues/3)).
+
+Verified with a real Electron 45 runtime and a stand-in app (Linux and Windows CI): revision 1 is not loaded; both revision-2 layouts load the loader, start the original under its own name (same user-data folder) and apply theme changes live.
 
 ## After Discord updates
 
@@ -63,11 +88,13 @@ Playing sounds also needs an audio context outside Discord's page (a hidden Skyc
 ## Safety measures
 
 * installation only after explicit consent in the launcher, with the plan shown first
-* backup record before any change; `app.asar` SHA-256 checked before and after
-* a foreign `app/` folder (another client mod) is never touched
+* backup record before any change; the original's SHA-256 checked before and after renaming
+* a foreign `app/` folder, `app.asar` folder or `_app.asar` (another client mod) is never touched
+* Discord's files are only renamed, never changed or deleted; if Discord is running and its files are locked, nothing is changed
+* Discords with ASAR integrity validation are left alone
 * read-only installs (e.g. Snap) are detected and left alone
 * safe mode (launcher setting or `SKYCORD_SAFE_MODE=1`) starts Discord without Skycord
-* *Remove integration* deletes the folder and restores the stock client and forgets the consent
+* *Remove integration* first renames the original back (so Discord can always start), then deletes Skycord's loader folder and forgets the consent
 
 ## Terms of Service
 
