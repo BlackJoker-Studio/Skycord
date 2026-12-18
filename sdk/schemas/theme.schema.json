@@ -103,7 +103,7 @@
         "color.textMuted": {
           "type": "string",
           "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
-          "default": "#5d6b77"
+          "default": "#56646f"
         },
         "color.link": {
           "type": "string",
@@ -113,7 +113,7 @@
         "color.accent": {
           "type": "string",
           "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
-          "default": "#1688d6"
+          "default": "#1672bb"
         },
         "color.accentText": {
           "type": "string",
@@ -153,12 +153,12 @@
         "color.statusOnline": {
           "type": "string",
           "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
-          "default": "#5cb531"
+          "default": "#3b962c"
         },
         "color.statusIdle": {
           "type": "string",
           "pattern": "^(transparent|#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|(rgb|rgba|hsl|hsla)\\(.*\\))$",
-          "default": "#f4b400"
+          "default": "#d99a00"
         },
         "color.statusDnd": {
           "type": "string",
@@ -239,6 +239,11 @@
           "type": "string",
           "pattern": "^(true|false)$",
           "default": "true"
+        },
+        "effect.gradients": {
+          "type": "string",
+          "pattern": "^(true|false)$",
+          "default": "false"
         }
       }
     },

@@ -49,9 +49,9 @@ Each token compiles to a CSS custom property. Tokens you leave out use the defau
 | `color.titlebarText` | `--sky-color-titlebar-text` | color | `#1f2a33` |
 | `color.chatBackground` | `--sky-color-chat-background` | color | `#ffffff` |
 | `color.text` | `--sky-color-text` | color | `#1f2a33` |
-| `color.textMuted` | `--sky-color-text-muted` | color | `#5d6b77` |
+| `color.textMuted` | `--sky-color-text-muted` | color | `#56646f` |
 | `color.link` | `--sky-color-link` | color | `#0b6fb3` |
-| `color.accent` | `--sky-color-accent` | color | `#1688d6` |
+| `color.accent` | `--sky-color-accent` | color | `#1672bb` |
 | `color.accentText` | `--sky-color-accent-text` | color | `#ffffff` |
 | `color.border` | `--sky-color-border` | color | `#c5d3de` |
 | `color.selection` | `--sky-color-selection` | color | `#cfe6f7` |
@@ -59,8 +59,8 @@ Each token compiles to a CSS custom property. Tokens you leave out use the defau
 | `color.bubbleInText` | `--sky-color-bubble-in-text` | color | `#1f2a33` |
 | `color.bubbleOut` | `--sky-color-bubble-out` | color | `#dff1fc` |
 | `color.bubbleOutText` | `--sky-color-bubble-out-text` | color | `#1f2a33` |
-| `color.statusOnline` | `--sky-color-status-online` | color | `#5cb531` |
-| `color.statusIdle` | `--sky-color-status-idle` | color | `#f4b400` |
+| `color.statusOnline` | `--sky-color-status-online` | color | `#3b962c` |
+| `color.statusIdle` | `--sky-color-status-idle` | color | `#d99a00` |
 | `color.statusDnd` | `--sky-color-status-dnd` | color | `#d93a3a` |
 | `color.statusOffline` | `--sky-color-status-offline` | color | `#9aa7b2` |
 | `color.danger` | `--sky-color-danger` | color | `#c62f2f` |
@@ -77,25 +77,46 @@ Each token compiles to a CSS custom property. Tokens you leave out use the defau
 | `layout.compact` | `--sky-layout-compact` | flag | `false` |
 | `layout.showTimestamps` | `--sky-layout-show-timestamps` | flag | `true` |
 | `layout.bubbles` | `--sky-layout-bubbles` | flag | `true` |
+| `effect.gradients` | `--sky-effect-gradients` | flag | `false` |
 <!-- tokens:end -->
 
-Tokens added in SDK 0.2 – `color.titlebarText`, `color.chatBackground`, `layout.compact`, `layout.showTimestamps`, `layout.bubbles` – require `"minSkycord": "0.2.0"` (the validator enforces this, because older Skycord versions reject unknown tokens). Pre-releases count as their release: a theme requiring `0.2.0` runs on `0.2.0-alpha.1`.
+Tokens added in SDK 0.2 – `color.titlebarText`, `color.chatBackground`, `layout.compact`, `layout.showTimestamps`, `layout.bubbles` and, since Skycord 0.2.0-alpha.3, `effect.gradients` – require `"minSkycord": "0.2.0"` (the validator enforces this, because older Skycord versions reject unknown tokens). Pre-releases count as their release: a theme requiring `0.2.0` runs on `0.2.0-alpha.1`.
 
 The `layout.*` switches are applied in Discord through CSS style queries; see [integration.md](integration.md) for what is reliable and what is best-effort.
 
+## Derived palette and contrast (since Skycord 0.2.0-alpha.3)
+
+Next to the `--sky-*` tokens, Skycord emits derived colours as `--sky-x-*` (for example `--sky-x-text`, `--sky-x-hover`, `--sky-x-input`, `--sky-x-tooltip`, `--sky-x-accent`, `--sky-x-titlebar-image`). They are computed by `skycord_sdk::palette` from the tokens:
+
+* text colours are checked against WCAG AA (4.5:1) on every surface they appear on and repaired automatically if needed – near-white text on a brand colour keeps its colour and the background is darkened slightly instead;
+* hover/pressed states, borders, inputs, tooltips, mentions and scrollbars follow the theme's light or dark character;
+* `effect.gradients: "true"` adds subtle classic gradients to header bars, sidebars and buttons.
+
+`skycord-validate` prints the contrast report for every theme. With `--strict` (used in this repository's CI) a text colour below 3:1 fails validation. A theme whose `appearance` does not match its background brightness gets a warning.
+
 ## Official themes
+
+All official themes pass `--strict` without warnings.
 
 | Theme | Character |
 | --- | --- |
-| Classic 2009 | dense lists, transcript without bubbles, Tahoma, square-ish avatars |
-| Classic 2012 | reference look: blue header, white content, soft bubbles |
-| Classic 2015 | flatter, bright cyan-blue, roomy rounded bubbles |
-| Classic Dark | deep blue-grey surfaces, calm blue accents, no neon |
-| Modern Classic | classic structure, softer blue, generous radii |
+| Skycord Standard (no theme selected) | the SDK defaults: calm white and blue-grey, readable everywhere |
+| Classic 2009 | silver-blue frames with a soft gloss, dense lists, transcript without bubbles, Tahoma, nearly square avatars |
+| Classic 2012 | reference look: blue header bars with a subtle gradient, white content, light-blue selection, soft bubbles, no neon |
+| Classic 2015 | flat clear cyan-blue, light grey lists, roomy rounded bubbles, slightly larger font |
+| Classic Dark | deep blue-grey surfaces, calm blue accents, readable contrast, no neon |
+| Modern Classic | light header bars, softer blue, generous radii, calm greys |
 
 ## Theme Studio
 
-The launcher's **Theme Studio** edits every token visually with a live preview, can add a chat background image (PNG/JPG/WebP, max. 4 MiB, content-checked) and saves the result as a regular theme package in the `user.*` namespace. Saved themes pass the same validation as imported ones and can be exported as `.skypkg`.
+The launcher's **Theme Studio** edits every token visually and saves the result as a regular theme package in the `user.*` namespace. Saved themes pass the same validation as imported ones and can be exported as `.skypkg`. Since 0.2.0-alpha.3 it offers:
+
+* colour editor with picker, HEX and RGB input, classic palettes and per-setting reset;
+* contrast badge per colour and a full contrast report;
+* Discord view (coloured exactly as in Discord), the classic Skycord concept view and an original-vs-changed comparison;
+* support level of every setting and Discord area;
+* undo/redo (Ctrl+Z / Ctrl+Y), automatic local drafts, duplicate, import and export;
+* a chat background image (PNG/JPG/WebP, max. 4 MiB, content-checked).
 
 ## Stylesheet rules
 

@@ -28,7 +28,9 @@ export type TokenName =
   | 'radius.avatar' | 'radius.bubble' | 'radius.control' | 'spacing.unit' | 'spacing.listRow'
   | 'animation.duration' | 'layout.hideServerBar'
   /** since SDK 0.2 – require minSkycord 0.2.0 */
-  | 'layout.compact' | 'layout.showTimestamps' | 'layout.bubbles';
+  | 'layout.compact' | 'layout.showTimestamps' | 'layout.bubbles'
+  /** since Skycord 0.2.0-alpha.3 – require minSkycord 0.2.0 */
+  | 'effect.gradients';
 
 export interface ThemeManifest extends CommonManifest {
   appearance: 'light' | 'dark';
