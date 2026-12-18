@@ -1,0 +1,9 @@
+/* My First Theme – optional stylesheet.
+   Only the --sky-* variables and plain CSS are allowed here. Skycord rejects
+   @import, remote url(...), expression(), javascript: and similar; local
+   images in this folder (png/jpg/webp/gif, woff2) may be referenced. */
+
+:root {
+  /* derived values can build on the tokens from theme.json */
+  --my-highlight: color-mix(in srgb, var(--sky-color-accent) 20%, white);
+}

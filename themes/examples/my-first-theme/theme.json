@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "dev.example.my-first-theme",
+  "name": {
+    "en": "My First Theme",
+    "de": "Mein erstes Theme"
+  },
+  "version": "1.0.0",
+  "author": "Your Name",
+  "license": "MIT",
+  "minSkycord": "0.2.0",
+  "description": {
+    "en": "Documented starter theme: a calm sky-blue variant of Classic 2012. Copy, rename and edit it.",
+    "de": "Dokumentiertes Start-Theme: eine ruhige himmelblaue Variante von Classic 2012. Kopieren, umbenennen, anpassen."
+  },
+  "appearance": "light",
+  "stylesheet": "theme.css",
+  "tokens": {
+    "color.background": "#ffffff",
+    "color.surface": "#f3f8fe",
+    "color.sidebar": "#e9f3fd",
+    "color.titlebar": "#3a8ee8",
+    "color.titlebarText": "#ffffff",
+    "color.chatBackground": "#fbfdff",
+    "color.text": "#1b2733",
+    "color.textMuted": "#5b6b7b",
+    "color.accent": "#2a86e2",
+    "color.border": "#c6dcf1",
+    "color.bubbleIn": "#ffffff",
+    "color.bubbleOut": "#dcefff",
+    "font.family": "\"Segoe UI\", Tahoma, Verdana, sans-serif",
+    "font.size": "13px",
+    "radius.bubble": "12px",
+    "radius.control": "6px",
+    "spacing.listRow": "30px",
+    "animation.duration": "120ms",
+    "layout.showTimestamps": "true",
+    "layout.bubbles": "true"
+  }
+}

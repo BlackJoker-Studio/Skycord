@@ -16,7 +16,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: scripts/check-public-tree.sh
       - name: Update manifest generator tests
-        run: python3 scripts/test_update_manifest.py
+        run: |
+          pip install --quiet cryptography
+          python3 scripts/test_update_manifest.py
+          python3 scripts/test_verify_update_signature.py
 
   sdk:
     name: SDK (${{ matrix.os }})
@@ -35,7 +38,8 @@ jobs:
       - run: cargo test --all
       - name: Validate official and example extensions
         shell: bash
-        run: cargo run -q -p skycord-validate -- themes/*/ soundpacks/classic-tones/ plugins/examples/*/
+        # every folder with a theme.json, including themes/examples/*
+        run: cargo run -q -p skycord-validate -- $(find themes -name theme.json -printf '%h/ ' | sort) soundpacks/classic-tones/ plugins/examples/*/
       - name: Example plugin binaries match their source
         shell: bash
         run: |

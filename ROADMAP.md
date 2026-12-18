@@ -19,11 +19,12 @@ Foundation, launcher, detection, experimental CSS bridge, Classic 2012, Classic 
 * ✅ Theme Studio, soundpack creator with content checks
 * ✅ WebAssembly plugin runtime (host API v1) with permissions, limits, auto-disable, developer mode, examples
 * ✅ Dependency/licence checks, SBOM, third-party notices, AI-development disclosure
-* ⏳ Real-PC verification on Windows: integration on live Discord, updater via NSIS
+* ⏳ Real-PC verification on Windows: integration on live Discord ([#3](https://github.com/BlackJoker-Studio/Skycord/issues/3)), updater via NSIS ([#4](https://github.com/BlackJoker-Studio/Skycord/issues/4))
 * ⏳ Stable 0.2.0 only after the real Windows test
 
 ## v0.3.0 – planned
-* Bridge v2: sounds on Discord events within the privacy rules (startup, connection, unread/mention approximation – see [integration analysis](docs/integration.md))
+* Bridge v2: sounds on Discord events within the privacy rules (startup, connection, unread/mention approximation – see [integration analysis](docs/integration.md)) – [#5](https://github.com/BlackJoker-Studio/Skycord/issues/5)
+* List of tested Discord versions with a warning for untested ones; bridge diagnostics shown in Skycord
 * Classic emoticon pack (own artwork)
 * Plugin host API v2 (`sounds` permission, more events)
 
@@ -32,3 +33,6 @@ Public, reviewable package index in this repository, search, filters, compatibil
 
 ## Later
 Linux and macOS builds of the launcher (detection already covers both; the updater supports AppImage).
+
+## Not planned
+Call and presence events, message content, anything that needs a user token, self-bots or account automation, and layout changes beyond what CSS can do (e.g. classic call windows). See [integration.md](docs/integration.md).

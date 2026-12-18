@@ -25,10 +25,21 @@ pub enum SoundEvent {
     Connected,
     Disconnected,
     Startup,
+    Notification,
+    UserJoined,
+    UserLeft,
 }
 
+/// Events introduced after SDK 0.1. Soundpacks using them need
+/// `minSkycord >= 0.2.0`, because older Skycord versions reject unknown events.
+pub const EVENTS_SINCE_0_2: &[SoundEvent] = &[
+    SoundEvent::Notification,
+    SoundEvent::UserJoined,
+    SoundEvent::UserLeft,
+];
+
 impl SoundEvent {
-    pub const ALL: [SoundEvent; 11] = [
+    pub const ALL: [SoundEvent; 14] = [
         Self::CallIncoming,
         Self::CallOutgoing,
         Self::CallAccepted,
@@ -40,6 +51,9 @@ impl SoundEvent {
         Self::Connected,
         Self::Disconnected,
         Self::Startup,
+        Self::Notification,
+        Self::UserJoined,
+        Self::UserLeft,
     ];
 
     pub fn key(self) -> &'static str {
@@ -55,6 +69,9 @@ impl SoundEvent {
             Self::Connected => "connected",
             Self::Disconnected => "disconnected",
             Self::Startup => "startup",
+            Self::Notification => "notification",
+            Self::UserJoined => "user-joined",
+            Self::UserLeft => "user-left",
         }
     }
 
@@ -101,8 +118,16 @@ impl SoundpackManifest {
                 "a soundpack needs at least one sound",
             );
         }
+        let v02 = semver::Version::new(0, 2, 0);
         for (ev, path) in &self.sounds {
             let f = format!("sounds.{}", ev.key());
+            if EVENTS_SINCE_0_2.contains(ev) && self.meta.min_skycord < v02 {
+                issues.push(
+                    f.clone(),
+                    "event.min_version",
+                    "this event needs \"minSkycord\": \"0.2.0\" or later",
+                );
+            }
             match validate_package_path(path) {
                 Err(e) => issues.push(f, "path.invalid", e),
                 Ok(()) => {
@@ -124,6 +149,19 @@ impl SoundpackManifest {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn new_events_need_0_2() {
+        let src = |min: &str| {
+            format!(
+                r#"{{"schema":1,"id":"dev.me.p","name":{{"en":"P"}},"version":"1.0.0","author":"me",
+                "license":"CC0-1.0","minSkycord":"{min}","sounds":{{"user-joined":"j.wav"}}}}"#
+            )
+        };
+        assert!(SoundpackManifest::from_json(&src("0.1.0")).is_err());
+        assert!(SoundpackManifest::from_json(&src("0.2.0")).is_ok());
+        assert_eq!(SoundEvent::ALL.len(), 14);
+    }
 
     #[test]
     fn parses() {
